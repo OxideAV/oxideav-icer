@@ -76,9 +76,9 @@ fn lossless_roundtrip_filter_q() {
 fn colour_roundtrip() {
     let (w, h) = (32usize, 24usize);
     let mut img = IcerImage::zeros(w as u32, h as u32, IcerPixelFormat::Yuv444P);
-    for p in 0..3 {
+    for (p, dest) in img.planes[..3].iter_mut().enumerate() {
         let plane = textured(w, h, 0xC0102 + p as u64);
-        img.planes[p] = plane.planes[0].clone();
+        *dest = plane.planes[0].clone();
     }
     let opts = opts_transform(4);
     let bytes = encode(&img, &opts).unwrap();
