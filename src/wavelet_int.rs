@@ -469,11 +469,11 @@ pub fn forward_2d_dyadic(
 ///
 /// Runs in place on the strided lattice of each stage — every row and
 /// column of the stage's `sw x sh` LL lattice is gathered into a line
-/// buffer, inverted with [`inverse_1d_with`] and scattered back — so
+/// buffer, inverted with `inverse_1d_with` and scattered back — so
 /// the only working memory beyond `buf` is a handful of line-length
 /// scratch vectors (`budget::DWT_SCRATCH_PER_LINE` bytes per sample of
 /// the longest line). The forward path keeps its compact per-stage
-/// copy ([`crate::wavelet::gather_lattice`]); the two produce the same
+/// copy (`crate::wavelet::gather_lattice`); the two produce the same
 /// sequences in the same order, so the reconstruction is bit-identical
 /// to the previous gather / invert / scatter shape (columns first, then
 /// rows, per §II.B).

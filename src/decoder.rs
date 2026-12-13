@@ -31,7 +31,7 @@
 //! a DoS surface flagged by the cargo-fuzz harness. [`DecodeOptions`]
 //! caps the per-segment and per-image pixel counts and the peak
 //! working set the decoder will agree to hold (planned from the
-//! framing by [`crate::budget`] — output planes plus the largest
+//! framing by `crate::budget` — output planes plus the largest
 //! per-segment coefficient buffer and coder state); every cap is
 //! checked before any plane or coefficient buffer exists and before
 //! any inverse DWT runs, failing with [`IcerError::LimitExceeded`].
